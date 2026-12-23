@@ -20,7 +20,7 @@ func keepDisplayOn(_ on: Bool) {
     if on, displayAssertion == 0 {
         IOPMAssertionCreateWithName(kIOPMAssertPreventUserIdleDisplaySleep as CFString,
                                     IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                                    "StayUp is on" as CFString, &displayAssertion)
+                                    "Lunaccino is on" as CFString, &displayAssertion)
     } else if !on, displayAssertion != 0 {
         IOPMAssertionRelease(displayAssertion)
         displayAssertion = 0
@@ -41,7 +41,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         loginItem.target = self
         menu.addItem(loginItem)
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit StayUp", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit Lunaccino", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu
         power.launch()
         refresh()
@@ -55,22 +55,22 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         toggleItem.state = on ? .on : .off
         loginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
         item.button?.image = NSImage(systemSymbolName: on ? "cup.and.saucer.fill" : "moon.zzz",
-                                     accessibilityDescription: on ? "StayUp is on" : "StayUp is off")
+                                     accessibilityDescription: on ? "Lunaccino is on" : "Lunaccino is off")
     }
 
     @objc func toggle() {
         let on = !power.isOn
-        if !set(on) { warn("Couldn't turn StayUp \(on ? "on" : "off").", "StayUp needs an administrator's permission.") }
+        if !set(on) { warn("Couldn't turn Lunaccino \(on ? "on" : "off").", "Lunaccino needs an administrator's permission.") }
         refresh()
     }
 
-    /// If permission is missing, macOS asks for the password itself. StayUp never sees it.
+    /// If permission is missing, macOS asks for the password itself. Lunaccino never sees it.
     func set(_ on: Bool) -> Bool {
         if power.set(on) { return true }
         let script = """
             on run argv
             do shell script "SUDO_USER=" & quoted form of item 1 of argv & " /bin/bash " & quoted form of item 2 of argv ¬
-            with prompt "StayUp needs permission to change the sleep setting." with administrator privileges
+            with prompt "Lunaccino needs permission to change the sleep setting." with administrator privileges
             end run
             """
         let setup = Bundle.main.path(forResource: "setup", ofType: "sh")!

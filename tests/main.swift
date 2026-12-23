@@ -1,7 +1,7 @@
 import Foundation
 
 // Runs Power against a fake pmset, so the real sleep setting is never touched.
-let suite = "StayUpTests"
+let suite = "LunaccinoTests"
 var failures = 0
 func check(_ ok: Bool, _ name: String) { print(ok ? "ok   " : "FAIL ", name); if !ok { failures += 1 } }
 

@@ -2,10 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleExecutable</key><string>StayUp</string>
-	<key>CFBundleIconFile</key><string>StayUp</string>
-	<key>CFBundleIdentifier</key><string>com.ezou.StayUp</string>
-	<key>CFBundleName</key><string>StayUp</string>
+	<key>CFBundleExecutable</key><string>Lunaccino</string>
+	<key>CFBundleIconFile</key><string>Lunaccino</string>
+	<key>CFBundleIdentifier</key><string>com.ezou.Lunaccino</string>
+	<key>CFBundleName</key><string>Lunaccino</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleShortVersionString</key><string>1.0</string>
 	<key>CFBundleVersion</key><string>1</string>
