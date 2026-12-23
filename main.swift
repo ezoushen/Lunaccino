@@ -28,7 +28,7 @@ func keepDisplayOn(_ on: Bool) {
 }
 
 final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
-    let power = Power(run: runTool, defaults: .standard, keepDisplayOn: keepDisplayOn)
+    let power = Power(run: runTool, keepDisplayOn: keepDisplayOn)
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     let toggleItem = NSMenuItem(title: "Keep awake with lid closed", action: #selector(toggle), keyEquivalent: "")
     let loginItem = NSMenuItem(title: "Open at login", action: #selector(toggleLogin), keyEquivalent: "")

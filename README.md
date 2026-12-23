@@ -12,8 +12,11 @@ goes to macOS, never to Lunaccino, and is not stored.
 
 - Cup icon: on. Moon icon: off. The icon follows the real system setting.
 - Turning it off or quitting restores normal sleep.
-- After a crash, the next launch restores normal sleep.
-- It is off after a restart until you turn it on, even with "Open at login".
+- Opening it turns it on. With "Open at login" ticked, it is on again after you
+  log in following a restart.
+- After a crash, sleep stays disabled. Reopen and quit it, or use the manual reset.
+- If you drag the icon off the menu bar, macOS hides it. Bring it back in
+  System Settings > Menu Bar.
 - While it is on, the Mac won't sleep even on battery. Don't put it in a bag.
 
 Manual reset: `sudo pmset -a disablesleep 0`
