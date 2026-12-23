@@ -18,11 +18,14 @@ func scenario(system: Bool, allowed: Bool = true,
 }
 
 scenario(system: false) { p, s in
-    p.launch()
-    check(s().system && s().display, "launch (such as after a restart) turns it on")
+    p.follow(onAC: true); check(s().system && s().display, "launch on AC (such as after a restart) turns it on")
+    p.follow(onAC: false); check(!s().system && !s().display, "unplugging turns it off")
+    p.follow(onAC: true); check(s().system && s().display, "plugging in turns it on")
 }
 scenario(system: true) { p, s in
-    p.launch(); check(s().system && s().display, "launch when already on stays on")
+    p.follow(onAC: false); check(!s().system && !s().display, "launch on battery turns it off")
+    _ = p.set(true); p.follow(onAC: false); check(s().system && s().display, "manual on lasts while still on battery")
+    p.follow(onAC: true); _ = p.set(false); p.follow(onAC: true); check(!s().system, "manual off lasts while still on AC")
 }
 scenario(system: false) { p, s in
     check(p.set(true) && s().system && s().display, "on: sleep disabled, display kept on")
@@ -32,7 +35,7 @@ scenario(system: false) { p, s in
     p.sync(); check(!s().system && !s().display, "off: stays off while running")
 }
 scenario(system: false, allowed: false) { p, s in
-    p.launch(); check(!p.isOn && !s().display, "launch without permission stays off")
+    p.follow(onAC: true); check(!p.isOn && !s().display, "launch without permission stays off")
     check(!p.set(true) && !s().display, "no permission: reports failure and stays off")
 }
 exit(failures == 0 ? 0 : 1)

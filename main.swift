@@ -1,4 +1,5 @@
 import AppKit
+import IOKit.ps
 import IOKit.pwr_mgt
 import ServiceManagement
 
@@ -27,6 +28,10 @@ func keepDisplayOn(_ on: Bool) {
     }
 }
 
+func isOnAC() -> Bool {
+    IOPSGetProvidingPowerSourceType(nil)?.takeUnretainedValue() as String? == kIOPMACPowerKey
+}
+
 final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let power = Power(run: runTool, keepDisplayOn: keepDisplayOn)
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -43,14 +48,16 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(withTitle: "Quit Lunaccino", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu
-        power.launch()
         refresh()
+        let source = IOPSNotificationCreateRunLoopSource({ _ in delegate.refresh() }, nil).takeRetainedValue()
+        CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
         Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in self?.refresh() }
     }
 
     func menuWillOpen(_ menu: NSMenu) { refresh() }
 
     func refresh() {
+        power.follow(onAC: isOnAC())
         let on = power.sync()
         toggleItem.state = on ? .on : .off
         loginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off

@@ -6,6 +6,7 @@ final class Power {
 
     private let run: Run
     private let keepDisplayOn: (Bool) -> Void
+    private var wasOnAC: Bool?
 
     init(run: @escaping Run, keepDisplayOn: @escaping (Bool) -> Void) {
         self.run = run
@@ -26,9 +27,12 @@ final class Power {
         return result.status == 0
     }
 
-    /// Opening the app turns it on, so it is on again after a restart. Without permission it stays off.
-    func launch() {
-        _ = set(true)
+    /// On when plugged in, off on battery. Acts only at launch and when the power source changes,
+    /// so a manual switch lasts until the next plug or unplug.
+    func follow(onAC: Bool) {
+        guard onAC != wasOnAC else { return }
+        wasOnAC = onAC
+        _ = set(onAC)
     }
 
     @discardableResult
